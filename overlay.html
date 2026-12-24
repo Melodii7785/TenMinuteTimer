@@ -24,50 +24,12 @@
     text-shadow: 0 2px 5px #000, 0 0 12px #000;
     user-select: none;
   }
-  #bee {
-    display: none;
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    z-index: 10;
-  }
-  #bonus {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    background: repeating-conic-gradient(#ff00d4 0 12deg, #ffe600 12deg 24deg);
-    font: 900 8vw/1 Arial, sans-serif;
-    text-align: center;
-    text-shadow: 5px 5px #000;
-    animation: shake 90ms infinite;
-  }
-  #bonus span { background: #111; padding: .2em .35em; }
-  @keyframes shake {
-    0% { transform: translate(2px, -2px) rotate(-1deg); }
-    50% { transform: translate(-2px, 2px) rotate(1deg); }
-    100% { transform: translate(1px, 1px) rotate(0); }
-  }
 </style>
 </head>
 <body>
 <div id="timer">10:00</div>
-<img id="bee" src="/bee.png" alt="">
-<div id="bonus"><span>BONUS MODE ACTIVATED</span></div>
-<audio id="buzz" src="/bee.flac" preload="auto" loop></audio>
 <script>
 const timer = document.querySelector("#timer");
-const bee = document.querySelector("#bee");
-const buzz = document.querySelector("#buzz");
-const bonus = document.querySelector("#bonus");
-let lastBeeEvent = 0;
-let lastMoveEvent = 0;
-let lastBonusEvent = 0;
 
 function formatTime(total, swap) {
   total = Math.max(0, Math.floor(total));
@@ -89,32 +51,11 @@ async function update() {
     const response = await fetch("/api/state", { cache: "no-store" });
     const state = await response.json();
     timer.textContent = formatTime(state.remaining, state.swap_units);
-
-    bee.style.display = state.bee_active ? "block" : "none";
-    if (state.bee_event_id !== lastBeeEvent) {
-      lastBeeEvent = state.bee_event_id;
-      buzz.currentTime = 0;
-      buzz.play().catch(() => {});
-    }
-    if (!state.bee_active) buzz.pause();
-
-    bonus.style.display = state.bonus_active ? "flex" : "none";
-    if (state.bonus_event_id !== lastBonusEvent) {
-      lastBonusEvent = state.bonus_event_id;
-    }
-
-    if (state.move_event_id !== lastMoveEvent) {
-      lastMoveEvent = state.move_event_id;
-      const margin = 100;
-      const x = margin + Math.random() * Math.max(1, window.innerWidth - margin * 2);
-      const y = margin + Math.random() * Math.max(1, window.innerHeight - margin * 2);
-      timer.style.left = x + "px";
-      timer.style.top = y + "px";
-    }
   } catch (_) {
-    // Keep the last displayed timer if the local controller briefly reconnects.
+    // Keep the last displayed value while the controller reconnects.
   }
 }
+
 setInterval(update, 50);
 update();
 </script>
