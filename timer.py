@@ -196,6 +196,7 @@ class ObsController:
             self.client.set_scene_item_enabled(self.scene_name, item_id, visible)
 
     def restart_bee_audio(self) -> None:
+        self.set_visible("audio", True)
         self.client.send(
             "TriggerMediaInputAction",
             {
@@ -213,6 +214,10 @@ class ObsController:
                     "mediaAction": "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_STOP",
                 },
             )
+        except Exception:
+            pass
+        try:
+            self.set_visible("audio", False)
         except Exception:
             pass
 
