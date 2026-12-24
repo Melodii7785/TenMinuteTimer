@@ -5,7 +5,7 @@ A simple countdown timer.
 ## Requirements
 
 - Python 3.10 or newer
-- OBS Studio with WebSocket server enabled
+- OBS Studio
 
 Install the Python dependencies:
 
@@ -13,25 +13,41 @@ Install the Python dependencies:
 python -m pip install -r requirements.txt
 ```
 
-## OBS setup
-
-Add these sources to the scene you want to use:
-
-- **Timer** — Browser Source, URL: `http://127.0.0.1:8765/`
-- **Bee** — Image Source, using `bee.png`
-- **Bee Audio** — Media Source, using `bee.flac`
-- **Bonus** — Text source, containing `BONUS MODE ACTIVATED`
-
-Keep the Bee, Bee Audio, and Bonus sources hidden initially. The timer source should be visible.
-
-Enable the OBS WebSocket server in **Tools → WebSocket Server Settings**. The default connection is `127.0.0.1:4455`. If you use a password, set the `OBS_PASSWORD` environment variable before starting the timer.
-
 ## Usage
 
-Run:
+Run the application:
 
 ```bash
 python timer.py
 ```
 
-Control the timer from the terminal with `start`, `pause`, and `reset`.
+Add a Browser Source in OBS and set its URL to:
+
+```
+http://127.0.0.1:8765/
+```
+
+Set the source dimensions to match your canvas.
+
+The timer can be controlled from the terminal with:
+
+- `start`
+- `pause`
+- `reset`
+
+## OBS display integration
+
+The local display integration uses OBS's built-in WebSocket interface to keep the scene components in sync.
+
+Enable the WebSocket server in **Tools → WebSocket Server Settings**. The default connection is `127.0.0.1:4455`. If a password is configured, provide it through the `OBS_PASSWORD` environment variable before starting the application.
+
+Add the following supporting sources to the same OBS scene:
+
+- **Timer** — Browser Source pointing to the local URL above.
+- **Bee** — Image Source using `bee.png`.
+- **Bee Audio** — Media Source using `bee.flac`.
+- **Bonus** — Text source containing `BONUS MODE ACTIVATED`.
+
+Keep the supporting media and text sources hidden initially. The Timer source should remain visible.
+
+The source names can be changed with the `OBS_TIMER_SOURCE`, `OBS_BEE_SOURCE`, `OBS_BEE_AUDIO_SOURCE`, and `OBS_BONUS_SOURCE` environment variables.
