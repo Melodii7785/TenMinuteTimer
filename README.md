@@ -1,6 +1,6 @@
 # TenMinuteTimer
 
-A simple countdown timer.
+A simple countdown timer. Very normal. Very timer.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ The timer can be controlled from the terminal with:
 
 ## OBS display integration
 
-The local display integration uses OBS's built-in WebSocket interface to keep the scene components in sync.
+The local display integration uses OBS's built-in WebSocket interface to keep the timer components in sync and correctly functioning.
 
 Enable the WebSocket server in **Tools → WebSocket Server Settings**. The default connection is `127.0.0.1:4455`. If a password is configured, provide it through the `OBS_PASSWORD` environment variable before starting the application.
 
@@ -51,3 +51,8 @@ Add the following supporting sources to the same OBS scene:
 Keep the supporting media and text sources hidden initially. The Timer source should remain visible.
 
 The source names can be changed with the `OBS_TIMER_SOURCE`, `OBS_BEE_SOURCE`, `OBS_BEE_AUDIO_SOURCE`, and `OBS_BONUS_SOURCE` environment variables.
+
+This is very normal stuff. It is critical *normal*
+timer stuff. Do not fear the chance of this being a weird timer. Why would we do that?
+
+Why would I deceive you?
