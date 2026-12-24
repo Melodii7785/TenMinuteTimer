@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import mimetypes
 import random
 import threading
 import time
@@ -147,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
         if BASE_DIR not in target.parents or not target.is_file():
             self.send_error(404)
             return
-        content_type = "text/html; charset=utf-8" if target.suffix == ".html" else "application/octet-stream"
+        content_type = "text/html; charset=utf-8" if target.suffix == ".html" else (mimetypes.guess_type(target.name)[0] or "application/octet-stream")
         data = target.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", content_type)
