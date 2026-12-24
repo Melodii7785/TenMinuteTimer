@@ -1,6 +1,12 @@
 # TenMinuteTimer
 
-A simple countdown timer.
+A simple countdown timer. There is nothing wrong with this simple 10-minute timer.
+
+What?
+
+Bees?
+
+You're crazy.
 
 ## Requirements
 
@@ -29,6 +35,6 @@ The timer can be controlled from the terminal with:
 - `pause`
 - `reset`
 
-## Optional files
+## Very Very Very optional files
 
-Additional media files can be placed in the `assets` directory.
+Additional media files can be placed in the `assets` directory. This is very optional. Trust me.
