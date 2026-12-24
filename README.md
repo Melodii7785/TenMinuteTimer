@@ -1,26 +1,34 @@
 # TenMinuteTimer
 
-This is simply a ten-minute timer. There is nothing strange going on.
+A simple countdown timer.
 
-## Running it
+## Requirements
 
-1. Install Python 3.10 or newer.
-2. Run `python timer.py`.
-3. In OBS, add a **Browser Source** with this URL: `http://127.0.0.1:8765/`.
-4. Set the Browser Source dimensions to your stream canvas (for example, 1920 × 1080).
-5. Use the terminal commands `start`, `pause`, and `reset` to control the timer.
+- Python 3.10 or newer
+- OBS Studio
 
-The overlay itself displays only the timer, except when something unusual happens.
+## Usage
 
-## Optional bee assets
+Run the application:
 
-Place these files in an `assets` folder:
+```bash
+python timer.py
+```
 
-- `assets/bee.png` — the full-screen bee image.
-- `assets/bee.wav` — the buzzing sound.
+Add a Browser Source in OBS and set its URL to:
 
-The event chances are intentionally independent and are kept exactly as specified, even though they add up to 104%. Multiple events can happen on the same custom-second roll.
+```
+http://127.0.0.1:8765/
+```
 
-## Current implementation
+Set the source dimensions to match your canvas.
 
-The first version includes the countdown, custom-second timing, independent random event rolls, unit swapping, the bee overlay, bonus mode, and random on-canvas timer repositioning. OBS source-level repositioning and further polish can come next.
+The timer can be controlled from the terminal with:
+
+- `start`
+- `pause`
+- `reset`
+
+## Optional files
+
+Additional media files can be placed in the `assets` directory.
